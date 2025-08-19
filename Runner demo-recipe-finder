@@ -1,0 +1,47 @@
+ubuntu@ip-172-31-41-227:~/actions-runner$ kubectl get svc
+NAME               TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+backend-service    NodePort       10.99.196.224    <none>        3000:31333/TCP   5h55m
+frontend-service   LoadBalancer   10.106.113.197   <pending>     80:31861/TCP     5h55mubuntu@ip-172-31-41-227:~/actions-runner$ kubectl get svc
+NAME               TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+backend-service    NodePort       10.99.196.224    <none>        3000:31333/TCP   5h55m
+frontend-service   LoadBalancer   10.106.113.197   <pending>     80:31861/TCP     5h55m
+kubernetes         ClusterIP      10.96.0.1        <none>        443/TCP          9h
+ubuntu@ip-172-31-41-227:~/actions-runner$ ./run.sh
+
+√ Connected to GitHub
+
+Current runner version: '2.327.1'
+2025-08-13 18:56:52Z: Listening for Jobs
+2025-08-13 18:57:19Z: Running job: build-and-deploy
+2025-08-13 19:03:30Z: Job build-and-deploy completed with result: Succeeded
+^CExiting...
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+ubuntu@ip-172-31-41-227:~/actions-runner$ kubectl get svc
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+backend-service    NodePort    10.99.196.224    <none>        3000:31333/TCP   6h3m
+frontend-service   NodePort    10.106.113.197   <none>        80:31861/TCP     6h3m
+kubernetes         ClusterIP   10.96.0.1        <none>        443/TCP          9h
+ubuntu@ip-172-31-41-227:~/actions-runner$ curl http://127.0.0.1:31333
+curl: (7) Failed to connect to 127.0.0.1 port 31333 after 0 ms: Couldn't connect to server
+ubuntu@ip-172-31-41-227:~/actions-runner$ curl http://127.0.0.1:31861
+ubuntu@ip-172-31-41-227:~/actions-runner$ ./run.sh
+
+√ Connected to GitHub
+
+Current runner version: '2.327.1'
+2025-08-13 18:56:52Z: Listening for Jobs
+2025-08-13 18:57:19Z: Running job: build-and-deploy
+2025-08-13 19:03:30Z: Job build-and-deploy completed with result: Succeeded
+^CExiting...
+Runner listener exit with 0 return code, stop the service, no retry needed.
+Exiting runner...
+ubuntu@ip-172-31-41-227:~/actions-runner$ kubectl get svc
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+backend-service    NodePort    10.99.196.224    <none>        3000:31333/TCP   6h3m
+frontend-service   NodePort    10.106.113.197   <none>        80:31861/TCP     6h3m
+kubernetes         ClusterIP   10.96.0.1        <none>        443/TCP          9h
+ubuntu@ip-172-31-41-227:~/actions-runner$ curl http://127.0.0.1:31333
+curl: (7) Failed to connect to 127.0.0.1 port 31333 after 0 ms: Couldn't connect to server
+ubuntu@ip-172-31-41-227:~/actions-runner$ curl http://127.0.0.1:31861
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><title>Recipe Finder</title><script defer="defer" src="/static/js/main.3608b889.js"></script><link href="/static/css/main.76d67a3a.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>ubuntu@ip-172-31-41-227:~/actions-runner$ 
